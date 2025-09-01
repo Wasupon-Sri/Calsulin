@@ -72,19 +72,15 @@
             <p class="text-gray-600 mt-2 text-lg">Initial Dosing, Titration, and Correction.</p>
         </header>
 
-        <!-- Tab Navigation -->
         <div class="mb-6 flex flex-wrap justify-center border-b border-gray-200">
             <button id="step1-btn" onclick="showTab('step1')" class="tab-button active text-lg font-semibold py-3 px-6 sm:px-8">Step 1: Initial Dose</button>
             <button id="step2-btn" onclick="showTab('step2')" class="tab-button text-lg font-semibold py-3 px-6 sm:px-8">Step 2: Titration Order</button>
             <button id="step3-btn" onclick="showTab('step3')" class="tab-button text-lg font-semibold py-3 px-6 sm:px-8">Step 3: Correction Dose</button>
         </div>
 
-        <!-- Tab Content -->
         <div>
-            <!-- STEP 1: DOSE CALCULATOR -->
             <div id="step1" class="tab-content active">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Calculator Input Card -->
                     <div class="bg-white p-6 md:p-8 rounded-xl calculator-card">
                         <h2 class="text-2xl font-semibold mb-6 border-b pb-4 text-gray-800">1. Patient & Dose Information</h2>
                         <div class="mb-5">
@@ -108,7 +104,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Results Display Card -->
                     <div class="bg-white p-6 md:p-8 rounded-xl calculator-card flex flex-col">
                         <div id="resultsContent" class="hidden flex-grow">
                              <h2 class="text-2xl font-semibold mb-6 border-b pb-4 text-gray-800">2. Calculated Insulin Regimen</h2>
@@ -126,10 +121,8 @@
                 </div>
             </div>
 
-            <!-- STEP 2: ORDER GENERATOR -->
             <div id="step2" class="tab-content">
                 <div class="bg-white p-6 md:p-8 rounded-xl calculator-card grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Order Input Panel -->
                     <div>
                         <h2 class="text-2xl font-semibold mb-6 border-b pb-4 text-gray-800">1. Baseline Doses for Titration</h2>
                         <div class="mb-5"><label class="block font-medium mb-2">Regimen Type</label><select id="regimenType" class="w-full p-3 border rounded-lg bg-gray-50 text-md"><option value="basalBolus">Basal-Bolus</option><option value="premixed">Premixed (70/30)</option></select></div>
@@ -145,7 +138,6 @@
                         <div id="validation-message" class="text-red-600 font-medium mt-4 h-5"></div>
                         <button onclick="generateOrder()" class="mt-4 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors shadow-lg text-lg">Generate / Update Order</button>
                     </div>
-                    <!-- Order Output Panel -->
                     <div class="h-full flex flex-col">
                         <h2 class="text-2xl font-semibold mb-6 border-b pb-4 text-gray-800">2. Generated Titration Order</h2>
                         <div id="orderOutput" class="calculation-box text-gray-500 flex-grow flex items-center justify-center text-center text-md">Your generated order will appear here.</div>
@@ -155,10 +147,8 @@
                 </div>
             </div>
 
-            <!-- STEP 3: CORRECTION DOSE CALCULATOR -->
             <div id="step3" class="tab-content">
                  <div class="bg-white p-6 md:p-8 rounded-xl calculator-card grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                    <!-- Input Section -->
                     <div class="space-y-4">
                         <h2 class="text-2xl font-semibold mb-2 border-b pb-4 text-gray-800">1. Patient & Glucose Data</h2>
                         <div>
@@ -183,21 +173,21 @@
                                     <input type="radio" name="isf-rule" value="1800" class="sr-only" checked>
                                     <div class="radio-custom-correction w-full p-3 border-2 border-gray-300 rounded-lg text-center bg-white hover:border-blue-400 transition-all duration-200">
                                         <span class="text-gray-800 font-semibold">1800 Rule</span>
-                                        <p class="text-xs text-gray-500">Regular Insulin</p>
+                                        <p class="text-xs text-gray-500">Rapid-Acting Analogs</p>
                                     </div>
                                 </label>
                                  <label class="radio-label-correction cursor-pointer">
                                     <input type="radio" name="isf-rule" value="1700" class="sr-only">
                                     <div class="radio-custom-correction w-full p-3 border-2 border-gray-300 rounded-lg text-center bg-white hover:border-blue-400 transition-all duration-200">
                                         <span class="text-gray-800 font-semibold">1700 Rule</span>
-                                        <p class="text-xs text-gray-500">Rapid-Acting</p>
+                                        <p class="text-xs text-gray-500">Rapid-Acting (Conservative)</p>
                                     </div>
                                 </label>
                                  <label class="radio-label-correction cursor-pointer">
                                     <input type="radio" name="isf-rule" value="1500" class="sr-only">
                                      <div class="radio-custom-correction w-full p-3 border-2 border-gray-300 rounded-lg text-center bg-white hover:border-blue-400 transition-all duration-200">
                                         <span class="text-gray-800 font-semibold">1500 Rule</span>
-                                        <p class="text-xs text-gray-500">Conservative</p>
+                                        <p class="text-xs text-gray-500">Regular Insulin</p>
                                     </div>
                                 </label>
                             </div>
@@ -207,7 +197,6 @@
                         </button>
                          <div id="error-message" class="text-red-500 text-sm mt-2 text-center h-5"></div>
                     </div>
-                    <!-- Calculation Breakdown Section -->
                     <div id="results-container" class="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-500 flex flex-col">
                          <h2 class="text-xl font-bold text-gray-800 mb-4">2. Calculation Breakdown</h2>
                         <div id="results-content-correction" class="space-y-4 flex-grow flex flex-col justify-center">
@@ -758,6 +747,3 @@
     </script>
 </body>
 </html>
-
-
-
